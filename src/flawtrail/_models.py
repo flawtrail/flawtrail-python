@@ -211,6 +211,8 @@ class EngagementFields(Model):
     systems: list[System]
     accepts_submissions: bool
     """Whether you can hand in work here now."""
+    locked_away: bool = False
+    """Everything secret about it is encrypted. Only the list says so: the rest answers 423."""
 
 
 @dataclass(kw_only=True)

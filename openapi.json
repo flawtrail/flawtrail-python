@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://flawtrail.example"
+      "url": "https://pentest.example.com"
     }
   ],
   "security": [
@@ -29,12 +29,12 @@
       },
       "signIn": {
         "type": "oauth2",
-        "description": "For a tool that somebody signs in from: the authorization code with PKCE (S256), and resource=https://flawtrail.example/api/v1. An app registers itself at https://flawtrail.example/api/oauth/register, and /.well-known/oauth-protected-resource/api/v1 has all the addresses.",
+        "description": "For a tool that somebody signs in from: the authorization code with PKCE (S256), and resource=https://pentest.example.com/api/v1. An app registers itself at https://pentest.example.com/api/oauth/register, and /.well-known/oauth-protected-resource/api/v1 has all the addresses.",
         "flows": {
           "authorizationCode": {
-            "authorizationUrl": "https://flawtrail.example/oauth/authorize",
-            "tokenUrl": "https://flawtrail.example/api/oauth/token",
-            "refreshUrl": "https://flawtrail.example/api/oauth/token",
+            "authorizationUrl": "https://pentest.example.com/oauth/authorize",
+            "tokenUrl": "https://pentest.example.com/api/oauth/token",
+            "refreshUrl": "https://pentest.example.com/api/oauth/token",
             "scopes": {
               "read": "Read the engagements that the person lets it in to, with their findings and activity log.",
               "submit": "Hand in findings, evidence, notes, log entries and scans. They wait in triage.",
@@ -50,7 +50,7 @@
       "get": {
         "operationId": "me",
         "summary": "Check the token",
-        "description": "Who the token belongs to and what it may do. For an app that somebody connected by signing in, connection says who, and direct whether it writes in their name. Otherwise it is null.\n\nNeeds a token with read access.",
+        "description": "Who the token belongs to and what it may do. For an app that somebody connected by signing in, connection says who, direct whether it writes in their name, and endsAt when it ends by itself, or null. For the token of an agent it is null.\n\nNeeds a token with read access.",
         "security": [
           {
             "token": []
@@ -113,7 +113,7 @@
       "get": {
         "operationId": "list-engagements",
         "summary": "List engagements",
-        "description": "The engagements the agent is a member of. Delivered and closed ones are left out unless you ask for them.\n\nNeeds a token with read access.",
+        "description": "The engagements the agent is a member of. Delivered and closed ones are left out unless you ask for them. In one that is locked away nothing can be read: everything else about it answers with 423.\n\nNeeds a token with read access.",
         "security": [
           {
             "token": []
@@ -152,6 +152,7 @@
                     "title": "Payment API",
                     "type": "api",
                     "status": "active",
+                    "lockedAway": false,
                     "startDate": "2026-12-01T00:00:00.000Z",
                     "endDate": "2026-12-18T00:00:00.000Z",
                     "myRole": "agent",
