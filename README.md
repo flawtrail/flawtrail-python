@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flawtrail/flawtrail-python/main/.github/banner-dark.png">
+  <img src="https://raw.githubusercontent.com/flawtrail/flawtrail-python/main/.github/banner-light.png" alt="Flawtrail for Python, with a few lines that keep the activity log and add proof to a finding">
+</picture>
+
 # Flawtrail for Python
 
 Hand in pentest findings with proof, and keep the activity log, from your own scripts and tools.
