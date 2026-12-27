@@ -125,6 +125,8 @@ class Connection(Model):
     """It reaches all the person can write in, and not only what they chose."""
     direct: bool
     """It writes in their name."""
+    ends_at: datetime | None = None
+    """When it ends by itself. None when it never does."""
 
 
 @dataclass(kw_only=True)

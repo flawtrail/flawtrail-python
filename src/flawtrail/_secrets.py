@@ -62,7 +62,7 @@ _LOGS_IN = _any_case(
 )
 
 _NAMES = (
-    r"pass(?:word|wd|phrase)?|pwd|secret|client[_-]?secret|api[_-]?key|access[_-]?key(?:[_-]?id)?"
+    r"(?:pg|ssh)?pass(?:word|wd|phrase)?|pwd|secret|client[_-]?secret|api[_-]?key|access[_-]?key(?:[_-]?id)?"
     r"|secret[_-]?(?:access[_-]?)?key|private[_-]?key"
     r"|(?:access|refresh|id|auth|bearer|session|csrf|api)[_-]?token|token|session(?:[_-]?id)?"
     r"|jsessionid|phpsessid|passord"
@@ -145,6 +145,16 @@ _PATTERNS = [
         _any_case(
             r"""((?:^|\s)-H\s{0,5}["']?)(:?[0-9a-f]{32})(?![0-9a-f])""",
         ),
+    ),
+    # In quotes one can have spaces: --password "…", password="…". A sentence in JSON is none.
+    *(
+        _Pattern("a password", _any_case(rf"{before}{q})([^{q}\r\n]{{3,400}})(?={q})"))
+        for q in ('"', "'")
+        for before in (
+            r"((?:^|\s)--?(?:[\w-]{1,30}-)?"
+            r"(?:pass(?:word|wd|phrase)?|pwd|secret|token|hashes)(?:=|\s{1,5})",
+            rf"((?:^|[^\w-]|_)(?:{_NAMES})=",
+        )
     ),
     # --password=…, --token …, /p:…
     _Pattern(

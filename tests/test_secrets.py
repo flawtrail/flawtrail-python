@@ -69,6 +69,26 @@ FOUND = [
     ),
     ("export DB_PASSWORD=Winter2026", "export DB_PASSWORD=…", ["a password"]),
     (
+        "PGPASSWORD=Winter2026 psql -h db.example shop",
+        "PGPASSWORD=… psql -h db.example shop",
+        ["a password"],
+    ),
+    (
+        "SSHPASS=Winter2026 sshpass -e ssh svc@10.0.4.5",
+        "SSHPASS=… sshpass -e ssh svc@10.0.4.5",
+        ["a password"],
+    ),
+    (
+        'nxc smb 10.0.4.5 --password "a cold winter" --shares',
+        'nxc smb 10.0.4.5 --password "…" --shares',
+        ["a password"],
+    ),
+    (
+        "PGPASSWORD='a cold winter' psql --token='x y'",
+        "PGPASSWORD='…' psql --token='…'",
+        ["a token", "a password"],
+    ),
+    (
         "GET /reset?token=8d7f6a&next=/ HTTP/1.1",
         "GET /reset?token=…&next=/ HTTP/1.1",
         ["a token"],
