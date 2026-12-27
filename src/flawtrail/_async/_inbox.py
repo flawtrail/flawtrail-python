@@ -36,7 +36,8 @@ class AsyncInbox:
         """Reports it. A person gives it an engagement and a system, or dismisses it.
 
         ``hint`` is where you came across it and who might own it, and ``system`` which system you
-        think it is: a guess is fine. With the same ``fingerprint`` it adds to your report.
+        think it is, by key, name or address: a guess is fine. With the same ``fingerprint`` it
+        adds to your report.
         """
         body = {
             "title": title,

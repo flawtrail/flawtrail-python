@@ -77,7 +77,7 @@ def wait_before(outcome: Outcome, attempt: int, repeatable: bool) -> float | Non
     if isinstance(outcome, Failure):
         return soon if not outcome.untrusted and (outcome.never_sent or repeatable) else None
     if outcome.status_code == 429:
-        # Nothing was done. A limit of Flawtrail lasts about a minute.
+        # Nothing was done. Flawtrail says how long to wait, but older versions don't.
         wait = _asked_to_wait(outcome.headers.get("Retry-After"))
         wait = 5.0 * 2.0**attempt if wait is None else wait
         return wait if wait <= LONGEST_WAIT else None

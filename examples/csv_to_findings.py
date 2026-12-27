@@ -3,7 +3,7 @@
     python csv_to_findings.py PT-26-014 findings.csv
 
 The first line of the file has the names of the columns. ``title`` is needed. ``severity``,
-``affected`` (separated by spaces), ``cwe``, ``system`` (its key, such as PAY), ``description``,
+``affected`` (separated by spaces), ``cwe``, ``system`` (its key or name), ``description``,
 ``impact``, ``steps`` and ``recommendation`` are used when they are there.
 
 Set FLAWTRAIL_URL and FLAWTRAIL_TOKEN first.

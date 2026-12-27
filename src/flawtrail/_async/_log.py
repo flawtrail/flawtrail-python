@@ -12,8 +12,8 @@ from typing import Any, ParamSpec, TypeVar
 from uuid import uuid4
 
 from .._errors import FlawtrailError, FlawtrailWarning
-from .._inputs import LOG_CALL_MAX, Activity, HasId, log_text, moment, now, texts
-from .._models import LogEntryFields, Logged, read, read_all
+from .._inputs import LOG_CALL_MAX, Activity, HasId, id_of, log_text, moment, now, texts
+from .._models import LogEntryFields, Logged, LoggedFinding, read, read_all
 from .._run_async import check_kind
 from .._wire import part
 from ._api import AsyncApi
@@ -35,13 +35,25 @@ class AsyncLogEntry(LogEntryFields):
         outcome: str | None = None,
         output: str | None = None,
         description: str | None = None,
+        finding: str | HasId | None = None,
         ended_at: datetime | None = None,
     ) -> None:
-        """Says when it ended, which is now unless you say so, and what came of it."""
+        """Says when it ended, which is now unless you say so, and what came of it.
+
+        ``finding`` is the one it led to, in the same engagement.
+        """
         ended = ended_at or self.ended_at or now()
         body = _changes(ended, outcome=outcome, output=output, description=description)
+        led_to = id_of(finding)
+        if led_to:
+            body["findingId"] = led_to
         await self._api.patch(f"{self._path}/{part(self.id)}", body)
         self.ended_at = ended
+        if led_to:
+            # An ID alone doesn't say what it is called. The next time you read the log does.
+            named = None if isinstance(finding, str) else finding
+            ref, title = getattr(named, "ref", None), getattr(named, "title", "")
+            self.finding = LoggedFinding(id=led_to, ref=ref, title=title)
         for name in ("outcome", "output", "description"):
             if name in body:
                 setattr(self, name, body[name])
@@ -55,7 +67,8 @@ def _changes(ended_at: datetime, **words: str | None) -> dict[str, Any]:
 class AsyncRunning:
     """Something that is going on, for as long as a ``with`` block or a function lasts.
 
-    Set ``outcome``, ``output`` or ``description`` while it runs. They are written when it ends.
+    Set ``outcome``, ``output``, ``description`` or ``finding`` while it runs. They are written when
+    it ends.
     """
 
     def __init__(self, log: AsyncActivityLog, activity: Activity) -> None:
@@ -66,6 +79,8 @@ class AsyncRunning:
         #: The lines that matter.
         self.output = activity.output
         self.description = activity.description
+        #: The finding it led to, or its ID. It has to be in the same engagement.
+        self.finding: str | HasId | None = activity.finding
         #: The entry's ID, once it is written.
         self.id = ""
 
@@ -92,12 +107,15 @@ class AsyncRunning:
         )
         try:
             await self._log.change(self.id, body)
+            # On its own, so that the end is there also when this finding can't be linked.
+            if id_of(self.finding) != id_of(given.finding):
+                await self._log.change(self.id, {"findingId": id_of(self.finding)})
         except FlawtrailError as problem:
             if error is None:
                 raise
             # What went wrong in the block matters more.
             warnings.warn(
-                f"The activity log doesn't say yet that {given.tool} ended: {problem}",
+                f"The activity log doesn't have all of how {given.tool} ended: {problem}",
                 FlawtrailWarning,
                 stacklevel=2,
             )

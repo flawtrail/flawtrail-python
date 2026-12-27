@@ -97,7 +97,9 @@ async def everything(ft: Any) -> dict[str, Any]:
         "read-log": [entry],
         "log-activity": await done(engagement.log.add(activity)),
         "finish-log-entry": await done(
-            entry.finish(outcome="Done", output="open", description="Ports", ended_at=WHEN)
+            entry.finish(
+                outcome="Done", output="open", description="Ports", finding=finding, ended_at=WHEN
+            )
         ),
         "import-scan": await done(
             engagement.import_scan(

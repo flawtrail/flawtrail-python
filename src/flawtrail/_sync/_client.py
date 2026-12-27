@@ -35,8 +35,8 @@ class Flawtrail:
         ft = Flawtrail.sign_in("https://pentest.example.com")
 
     ``ca`` is the file of your own certificate authority, in PEM. ``timeout`` is in seconds.
-    ``retries`` is how often something is sent again when that does no harm; when Flawtrail says
-    that it is too much at once, that takes up to half a minute.
+    ``retries`` is how often something is sent again when that does no harm. When Flawtrail says
+    that it is too much at once, that is after the time it asks for, up to two minutes each time.
     """
 
     def __init__(

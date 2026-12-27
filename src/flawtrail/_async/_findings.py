@@ -184,9 +184,9 @@ class AsyncFindings:
 
         ``fingerprint`` stays the same for the same problem: the second time, what is new is added
         to the finding there is. Without ``severity`` it follows from the CVSS vector. ``system``
-        is the key of one, such as PAY, and is needed when the engagement has several. ``fields``
-        has what the engagement also wants filled in, by key: see ``finding_fields``. A template
-        fills in what you leave out.
+        is the key or the name of one, and is needed when the engagement has several. When two have
+        the same name, give the key. ``fields`` has what the engagement also wants filled in, by
+        key: see ``finding_fields``. A template fills in what you leave out.
         """
         body = {
             "title": title,

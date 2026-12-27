@@ -104,7 +104,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -183,7 +183,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -285,7 +285,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -367,7 +367,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       },
@@ -445,7 +445,7 @@
                     "maxLength": 20
                   },
                   "system": {
-                    "description": "Key or id of the affected system (see get_engagement). Left out when the engagement covers one system.",
+                    "description": "Key, name or id of the affected system (see get_engagement). Left out when the engagement covers one system.",
                     "type": "string",
                     "maxLength": 100
                   },
@@ -730,7 +730,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -835,7 +835,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -987,7 +987,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -1039,7 +1039,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -1124,7 +1124,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -1263,7 +1263,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       },
@@ -1441,7 +1441,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -1515,6 +1515,18 @@
                     "type": "string",
                     "maxLength": 2000,
                     "description": "What it was for, in a sentence."
+                  },
+                  "findingId": {
+                    "description": "The finding it led to, in the same engagement.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 }
               }
@@ -1548,7 +1560,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -1656,7 +1668,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -1987,7 +1999,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       },
@@ -2062,7 +2074,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -2127,7 +2139,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -2202,7 +2214,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }
@@ -2277,7 +2289,7 @@
             "description": "The engagement or finding no longer takes changes."
           },
           "429": {
-            "description": "Too many requests. The limit is 600 a minute from one address."
+            "description": "Too many requests. The limit is 600 a minute from one address. Retry-After says how many seconds to wait."
           }
         }
       }

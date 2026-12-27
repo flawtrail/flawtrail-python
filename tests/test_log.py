@@ -12,6 +12,7 @@ from fake import ENGAGEMENT, HANG_UP, TOKEN, Asked, Fake, error
 from flawtrail import (
     Activity,
     AsyncFlawtrail,
+    BadRequest,
     Conflict,
     Engagement,
     FlawtrailWarning,
@@ -97,11 +98,39 @@ def test_an_end_that_cant_be_written(
         pass
     # What went wrong in the block matters more.
     with (
-        pytest.warns(FlawtrailWarning, match="doesn't say yet that ffuf ended"),
+        pytest.warns(FlawtrailWarning, match="doesn't have all of how ffuf ended"),
         pytest.raises(ZeroDivisionError),
         engagement.log("ffuf"),
     ):
         _ = 1 / 0
+
+
+def test_the_finding_it_led_to(engagement: Engagement, fake: Fake) -> None:
+    with engagement.log("ffuf") as entry:
+        entry.finding = finding = engagement.findings.create("Anybody can download the backups")
+    assert [set(e) for e in ends(fake)] == [{"endedAt", "outcome"}, {"findingId"}]
+    assert ends(fake)[1] == {"findingId": finding.id}
+
+    # The one it started with isn't sent again, but can be another one, or none.
+    for led_to, sent in ((finding.id, []), ("cother", ["cother"]), (None, [None])):
+        fake.asked.clear()
+        with engagement.log("ffuf", finding=finding) as entry:
+            entry.finding = led_to
+        assert entries(fake)[0]["findingId"] == finding.id
+        assert [e["findingId"] for e in ends(fake)[1:]] == sent
+
+
+def test_a_finding_that_cant_be_linked(engagement: Engagement, fake: Fake) -> None:
+    def refuse(asked: Asked) -> Any:
+        if "findingId" in asked.body:
+            return error(400, "findingId: That finding isn't in this engagement.")
+        return {"id": "centry1x0"}
+
+    fake.answers["finish-log-entry"] = refuse
+    with pytest.raises(BadRequest, match="isn't in this engagement"), engagement.log("ffuf") as e:
+        e.finding = "cother"
+    # The end is there all the same.
+    assert ends(fake)[0]["outcome"] == "Done"
 
 
 def test_as_a_decorator(engagement: Engagement, fake: Fake) -> None:
@@ -212,6 +241,14 @@ def test_finish_an_entry(engagement: Engagement, fake: Fake) -> None:
     entry.finish(outcome="Two web servers", ended_at=when)
     assert ends(fake) == [{"endedAt": "2026-12-04T15:00:00.000Z", "outcome": "Two web servers"}]
     assert (entry.outcome, entry.ended_at) == ("Two web servers", when)
+    finding = engagement.findings.get("F-02")
+    entry.finish(finding=finding, ended_at=when)
+    assert ends(fake)[1] == {"endedAt": "2026-12-04T15:00:00.000Z", "findingId": finding.id}
+    assert entry.finding is not None
+    assert (entry.finding.id, entry.finding.title) == (finding.id, finding.title)
+    entry.finish(finding="cother")
+    assert ends(fake)[2]["findingId"] == entry.finding.id == "cother"
+    assert (entry.finding.ref, entry.finding.title) == (None, "")
     fake.answers["finish-log-entry"] = lambda _: error(403, "You can only finish your own entries.")
     with pytest.raises(NotAllowed, match="only finish your own"):
         entry.finish()
@@ -270,7 +307,9 @@ def test_async(fake: Fake) -> None:
 
             async with engagement.log("ffuf") as entry:
                 entry.outcome = "3 hidden pages"
-            assert ends(fake)[-1]["outcome"] == "3 hidden pages"
+                entry.finding = await engagement.findings.create("Open backups")
+            assert ends(fake)[-2]["outcome"] == "3 hidden pages"
+            assert ends(fake)[-1] == {"findingId": entry.finding.id}
 
             @engagement.log("login check")
             async def check(user: str) -> str:

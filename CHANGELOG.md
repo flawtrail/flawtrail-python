@@ -12,6 +12,6 @@ The first version, 0.1.0.
   computer.
 - Read engagements and findings, hand in findings with proof, import scans, write notes, report to
   the shared inbox, and use what plugins let you do.
-- The activity log, for a block of code, a function or a program. Passwords and tokens are taken
-  out of commands.
+- The activity log, for a block of code, a function or a program, with the finding it led to.
+  Passwords and tokens are taken out of commands.
 - With and without `await`, and with types.

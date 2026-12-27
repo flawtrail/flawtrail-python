@@ -119,6 +119,8 @@ somebody looks there.
 # For as long as the block lasts. The end is written too when an error flies through.
 with engagement.log("ffuf", command=command, target="shop.example") as entry:
     entry.outcome = "3 hidden pages"
+    # What it led to: the entry then has a link to the finding.
+    entry.finding = engagement.findings.create("Anybody can download the backups")
 
 
 # Every call of a function.
