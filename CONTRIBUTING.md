@@ -45,8 +45,8 @@ the project does this once:
 
 1. On PyPI, under *Your projects, Publishing*, add a pending publisher: project `flawtrail`, owner
    `flawtrail`, repository `flawtrail-python`, workflow `release.yml`, environment `pypi`.
-2. On GitHub, under *Settings, Environments*, make `pypi`. Let only tags `v*` use it, and require
-   somebody's approval.
+2. On GitHub, under *Settings, Environments*, make `pypi`. Let only tags `v*` use it. When
+   more people can push here, also require somebody's approval.
 3. Under *Settings, Secrets and variables, Actions, Variables*, set `PYPI_READY` to `true`. Until
    then a tag builds the package and publishes nothing.
 4. Once it is on PyPI, change how to install it in README.md: `pip install "flawtrail[sign-in]"`, and
