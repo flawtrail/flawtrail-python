@@ -71,7 +71,7 @@ def read_all(cls: type[M], data: Any, **context: Any) -> list[M]:
 def _unexpected(what: str, why: str) -> str:
     return (
         f"Flawtrail answered with a {what} that this library can't read: {why}. "
-        "Update the older of the two: Flawtrail, or this library with pip install -U flawtrail."
+        "Update the older of the two: Flawtrail or this library."
     )
 
 

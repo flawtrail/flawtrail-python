@@ -166,7 +166,7 @@ def _password_store() -> Any:
     except ImportError:
         raise FlawtrailError(
             "Signing in keeps the key in the password store of this computer, and that needs one "
-            'more package: pip install "flawtrail[sign-in]". Or sign in with remember=False.'
+            "more package: pip install keyring. Or sign in with remember=False."
         ) from None
     chosen = keyring.get_keyring()
     for backend in getattr(chosen, "backends", None) or [chosen]:

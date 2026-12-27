@@ -22,13 +22,15 @@ finding = engagement.findings.create(
 finding.evidence.add("shot.png", caption="The order of somebody else")
 ```
 
-It needs Python 3.10 or newer, and a Flawtrail with the activity log. It talks to the address you
+It needs Python 3.10 or newer, and Flawtrail 0.1.0-beta.12 or newer. It talks to the address you
 give it and to nothing else: no statistics, and no check for updates.
 
 ## The first minute
 
+It is new, and comes straight from GitHub until the first version is out:
+
 ```sh
-pip install "flawtrail[sign-in]"
+pip install "flawtrail[sign-in] @ git+https://github.com/flawtrail/flawtrail-python"
 ```
 
 ```python
@@ -48,7 +50,7 @@ Agents and tokens, Connected apps*. They can also make a token for you.
 
 ### With a token, for a pipeline
 
-`pip install flawtrail` is enough here. Make an agent under *Settings, Agents and tokens*, issue a
+You can leave out `[sign-in]` here. Make an agent under *Settings, Agents and tokens*, issue a
 token, and put the agent on the team of the engagement.
 
 ```sh
@@ -231,7 +233,7 @@ They are in [examples](https://github.com/flawtrail/flawtrail-python/tree/main/e
 In GitHub Actions:
 
 ```yaml
-- run: pip install flawtrail
+- run: pip install "flawtrail @ git+https://github.com/flawtrail/flawtrail-python"
 - run: >
     python in_ci.py PT-26-014 shop.example found.jsonl --
     nuclei -u https://shop.example -jsonl -o found.jsonl

@@ -402,7 +402,7 @@ def test_a_store_that_is_locked(fake: Fake, use: Callable[[Any], None]) -> None:
 
 def test_without_keyring(fake: Fake, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(sys.modules, "keyring", None)
-    with pytest.raises(FlawtrailError, match=r"pip install .flawtrail\[sign-in\]"):
+    with pytest.raises(FlawtrailError, match="pip install keyring"):
         Flawtrail.sign_in(fake.url, browser=nobody)
     Flawtrail.sign_in(fake.url, remember=False, browser=in_browser(fake.allow))
 
