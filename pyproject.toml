@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flawtrail"
+dynamic = ["version"]
+description = "Hand in pentest findings with proof, and keep the activity log, in Flawtrail from Python"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Flawtrail" }]
+requires-python = ">=3.10"
+keywords = ["pentest", "security", "findings", "reporting"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["httpx>=0.28,<1"]
+
+[project.optional-dependencies]
+# For signing in with the browser: the key goes in the password store of the computer.
+sign-in = ["keyring>=25"]
+
+[project.urls]
+Homepage = "https://flawtrail.com"
+Source = "https://github.com/flawtrail/flawtrail-python"
+Changelog = "https://github.com/flawtrail/flawtrail-python/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+# What a change is checked with. The two that decide how code looks are pinned.
+dev = [
+  "build>=1.2",
+  "jsonschema>=4.23",
+  "keyring>=25",
+  "mypy==2.5.0",
+  "pytest>=8.4",
+  "ruff==0.17.8",
+  "types-jsonschema>=4.23",
+]
+
+[tool.hatch.version]
+path = "src/flawtrail/_address.py"
+pattern = 'VERSION = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/scripts", "/openapi.json", "/CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flawtrail"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Made by scripts/make_sync.py, and kept as it makes them.
+extend-exclude = ["src/flawtrail/_sync"]
+
+[tool.ruff.lint]
+select = ["A", "ARG", "ASYNC", "B", "BLE", "C4", "E", "F", "I", "N", "PL", "PT", "RUF", "S", "SIM", "UP", "W"]
+ignore = [
+  # Names and numbers that are clear where they stand.
+  "A002", "A003", "N811", "N818", "PLR0913", "PLR2004",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fake", "flawtrail", "make_sync"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["flawtrail._models.at"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ARG", "ASYNC", "N8", "PLR", "PT012", "S"]
+"examples/*" = ["INP"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src", "tests", "examples", "scripts"]
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error"]

@@ -1,0 +1,18 @@
+# Security fixes come at once. The rest comes together once a week, after new
+# versions have been out for a few days.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 5 }
+    # An application chooses its own versions. A library only says from which one it works.
+    versioning-strategy: increase-if-necessary
+    groups:
+      python: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 5 }
+    groups:
+      actions: { patterns: ["*"] }

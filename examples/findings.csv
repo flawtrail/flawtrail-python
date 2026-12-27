@@ -1,0 +1,3 @@
+title,severity,affected,cwe,description,recommendation
+Any customer can read the orders of others,high,GET /api/orders/{id},CWE-639,"The endpoint checks that you are signed in, not whose order it is.",Check that the order belongs to whoever asks.
+The login page has no limit on attempts,medium,https://shop.example/login https://shop.example/admin,307,"You can try passwords for as long as you like.",Slow down after ten wrong passwords.
