@@ -54,10 +54,13 @@ dev = [
 path = "src/flawtrail/_address.py"
 pattern = 'VERSION = "(?P<version>[^"]+)"'
 
+# What every tool and index reads by now.
 [tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
 include = ["/src", "/tests", "/examples", "/scripts", "/openapi.json", "/CHANGELOG.md"]
 
 [tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
 packages = ["src/flawtrail"]
 
 [tool.ruff]

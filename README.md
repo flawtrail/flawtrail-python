@@ -27,11 +27,12 @@ give it and to nothing else: no statistics, and no check for updates.
 
 ## The first minute
 
-It is new, and comes straight from GitHub until the first version is out:
-
 ```sh
-pip install "flawtrail[sign-in] @ git+https://github.com/flawtrail/flawtrail-python"
+pip install "flawtrail[sign-in]"
 ```
+
+This is the library, for your own code. For the command `flawtrail` in a terminal, take the
+[command line tool](https://github.com/flawtrail/flawtrail-go): `pipx install flawtrail-cli`.
 
 ```python
 from flawtrail import Flawtrail
@@ -233,7 +234,7 @@ They are in [examples](https://github.com/flawtrail/flawtrail-python/tree/main/e
 In GitHub Actions:
 
 ```yaml
-- run: pip install "flawtrail @ git+https://github.com/flawtrail/flawtrail-python"
+- run: pip install flawtrail
 - run: >
     python in_ci.py PT-26-014 shop.example found.jsonl --
     nuclei -u https://shop.example -jsonl -o found.jsonl

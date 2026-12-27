@@ -4,9 +4,9 @@ What changes for people who use this library. Versions follow
 [semantic versioning](https://semver.org); until 1.0, a new minor version can need something from
 you, and says so here.
 
-## Unreleased
+## 0.1.0
 
-The first version, 0.1.0.
+The first version. It needs Flawtrail 0.1.0-beta.12 or newer.
 
 - Sign in with the browser, once, or use a token. The key is kept in the password store of your
   computer.
