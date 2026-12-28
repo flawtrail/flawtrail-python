@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. Found a security hole? Please follow [SECURITY.md](SECURITY.md) instead of
+Thank you for helping. Found a vulnerability? Please follow [SECURITY.md](SECURITY.md) instead of
 opening an issue. For something new, open an issue first, so nobody builds what doesn't fit.
 
 ## Get it running

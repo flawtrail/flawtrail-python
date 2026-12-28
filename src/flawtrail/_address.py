@@ -10,7 +10,7 @@ import httpx
 
 from ._errors import FlawtrailError
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 HEADERS = {"User-Agent": f"flawtrail-python/{VERSION}", "Accept": "application/json"}
 _THIS_COMPUTER = {"localhost", "127.0.0.1", "::1"}
 

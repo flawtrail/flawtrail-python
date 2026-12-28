@@ -4,7 +4,7 @@ What changes for people who use this library. Versions follow
 [semantic versioning](https://semver.org); until 1.0, a new minor version can need something from
 you, and says so here.
 
-## Unreleased
+## 0.1.1
 
 - A password or token in JSON is also taken out of a command where its quotes are written as `\"`, as they
   are on Windows: `curl -d "{\"password\":\"…\"}"`.
