@@ -67,6 +67,11 @@ FOUND = [
         '{"username":"svc","password":"…","token":"…"}',
         ["a password", "a token"],
     ),
+    (
+        r'curl -d "{\"user\":\"svc\",\"password\": \"Winter2026\"}" https://shop.example',
+        r'curl -d "{\"user\":\"svc\",\"password\": \"…\"}" https://shop.example',
+        ["a password"],
+    ),
     ("export DB_PASSWORD=Winter2026", "export DB_PASSWORD=…", ["a password"]),
     (
         "PGPASSWORD=Winter2026 psql -h db.example shop",
@@ -130,6 +135,7 @@ def test_they_are_found(raw: str, text: str, found: list[str]) -> None:
         "ffuf -w passwords.txt -u https://shop.example/FUZZ",
         "hydra -L users.txt -P passwords.txt ssh://10.0.4.5",
         'curl -H "Authorization: Bearer $TOKEN" https://shop.example',
+        'curl -H "Authorization: Bearer [removed]" https://shop.example',
         "curl -u admin:$PASSWORD https://shop.example",
         "The password policy asks for 8 characters. Password: required",
         "Password:\nWelcome to the server",

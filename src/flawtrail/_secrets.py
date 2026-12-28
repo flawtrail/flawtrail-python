@@ -50,7 +50,7 @@ def _exact(pattern: str) -> re.Pattern[str]:
 
 # Already taken out, or where one goes: …, ***, $TOKEN, {token}, <token>, FUZZ, ^PASS^, REDACTED.
 _NOTHING = _any_case(
-    r"(?:…|\.{3}|\*+|x{3,}|[${<][^\r\n\u2028\u2029]*|%\w+%|\^\w+\^|FUZZ\w*|\[?redacted\]?"
+    r"(?:…|\.{3}|\*+|x{3,}|[${<][^\r\n\u2028\u2029]*|%\w+%|\^\w+\^|FUZZ\w*|\[?(?:redacted|removed)\]?"
     r"|true|false|null|none|undefined|required|optional|yes|no|on|off)"
 )
 
@@ -186,11 +186,12 @@ _PATTERNS = [
             r"""((?:^|\s)["']?[\w.-]{1,100}/[\w.$-]{1,100}:)([^\s@"']{1,200})(?=@)""",
         ),
     ),
-    # password=…, "token": "…"
+    # password=…, "token": "…", also as \"token\": \"…\" inside other quotes
     _Pattern(
         "a password",
         _any_case(
-            rf"""((?:^|[^\w-]|_)(?:{_NAMES})["']?[ \t]{{0,3}}(?:=|:)[ \t]{{0,3}}["']?)({_VALUE})""",
+            rf"""((?:^|[^\w-]|_)(?:{_NAMES})(?:\\?["'])?"""
+            rf"""[ \t]{{0,3}}(?:=|:)[ \t]{{0,3}}(?:\\?["'])?)({_VALUE})""",
         ),
     ),
 ]
