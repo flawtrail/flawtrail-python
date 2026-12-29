@@ -27,7 +27,7 @@ finding = engagement.findings.create(
 finding.evidence.add("shot.png", caption="The order of somebody else")
 ```
 
-It needs Python 3.10 or newer, and Flawtrail 0.1.0-beta.12 or newer. It talks to the address you
+It needs Python 3.10 or newer, and Flawtrail 0.1.0 or newer. It talks to the address you
 give it and to nothing else: no statistics, and no check for updates.
 
 ## The first minute
